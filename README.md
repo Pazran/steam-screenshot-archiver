@@ -1,132 +1,112 @@
 # Steam Screenshot Archiver
-"A Python-based tool for automatically archiving Steam screenshots to an organized backup location by game title."  
-"" 
-"## Features"  
-"- **Automatic Screenshot Monitoring**: Real-time detection using Watchdog"  
-"- **Game Organization**: Sorted into folders by game name (Steam API)" 
-"- **Backup Existing Screenshots**: Migrate before Steam overwrites"  
-"- **Smart Caching**: Minimizes Steam API calls"  
-""  
-"## Project Structure" 
-""  
-"- .git/                        # Git repository"  
-"- .venv/                       # Virtual environment" 
-"- steam-backup-existing-screenshot.py  # Backup migration script"  
-"- steam-screenshot-watcher.py          # Real-time watcher"  
-"- README.md                    # This file" 
-"- requirements.txt             # Dependencies"  
-""  
-"## Prerequisites" 
-"- Python 3.8 or higher"  
-"- Steam installed and running"  
-"- Admin privileges (may be required)" 
-""  
-"## Installation"  
-""  
-"### 1. Setup Virtual Environment" 
-"```powershell"  
-"python -m venv .venv"  
-".\\venv\\Scripts\\Activate.ps1" 
-"```"  
-""  
-"### 2. Install Dependencies" 
-"```powershell"  
-"pip install -r requirements.txt"  
-"```" 
-""  
-"## Configuration"  
-"Edit at top of each Python script:" 
-"- STEAM_SCREENSHOT_DIR: Path to Steam remote folder"  
-"- BACKUP_DIR: Your backup destination folder"  
-""  
-"## Usage" 
-""  
-"### Watcher (Continuous Monitoring)"  
-"```powershell" 
-"python steam-screenshot-watcher.py"  
-"```"  
-"" 
-"### Backup Existing Screenshots (One-time Migration)"  
-"```powershell"  
-"python steam-backup-existing-screenshot.py" 
-"```"  
-""  
-"## How It Works" 
-"- Game Title Detection: Uses Steam Web API to fetch game names from App IDs"  
-"- File Organization: Creates folders by game name under backup directory"  
-"- Duplicate Prevention: Checks if files exist before copying" 
-""  
-"## Troubleshooting"  
-"- **Steam directory not found**: Update STEAM_SCREENSHOT_DIR configuration" 
-"- **No screenshots captured**: Ensure Steam is running and watcher has permissions"  
-""  
-"## License" 
-"- MIT License - Feel free to modify and use."  
-""  
-"---"  
-"*Keep your screenshot collection organized and safe from Steam updates!*" 
-""  
-"## Windows Auto-Startup Guide" 
-""  
-"### Option 1: Using Task Scheduler (Recommended)" 
-""  
-"**Step 1: Create `.pyw` script** (runs without console window)" 
-""  
-"**Step 2: Copy script to startup folder**"  
-"- Create folder: `C:\\ProgramData\\SteamArchiver`" 
-""  
-"**Step 3: Set up Task Scheduler** (Admin rights required)"  
-"- Open `taskschd.msc` or search \"Task Scheduler\"" 
-""  
-"1. **Create Basic Task**  New Task"  
-"2. Name: `Steam Screenshot Archiver`" 
-"3. **Trigger**: Run when Windows starts (or log on)"  
-"4. **Action**: Start a program" 
-"5. **Program**: `C:\\Python3\\python.exe` (or your Python path)"  
-"6. **Arguments**: `-u D:\\Scripts\\steam-screenshot-archiver\\steam-screenshot-watcher.py`" 
-"7. **Run with highest privileges** � (check this box)"  
-"" 
-""  
-"---"  
-"**Alternative: Create `.pyw` file** (no console window)" 
-"**Copy watcher.py to `.pyw` version**:"  
-"` ```powershell ` '" 
-"Copy-Item steam-screenshot-watcher.py -Destination D:\\Scripts\\steam-screenshot-archiver\\steam-screenshot-watcher.pyw"  
-"` ``` ` '" 
-""  
-"---"  
-"**Option 3: Startup Folder Shortcut**" 
-"- Press `Win + R`, type: `shell:startup`"  
-"- Right-click  New  Shortcut" 
-"Browse to: `C:\\Python3\\python.exe` (or your Python installation)"  
-"- **Important**: Right-click shortcut  Properties" 
-"- **Target**: `\"C:\\Python3\\python.exe\" \"D:\\Scripts\\steam-screenshot-archiver\\steam-screenshot-watcher.pyw\"`"  
-"- Add startup command in `.bat` wrapper or use Task Scheduler instead (recommended)" 
-""  
-"---"  
-"**Quick Setup Script** (Optional)" 
-"**Run these in PowerShell as Administrator**:"  
-"` ```powershell ` '" 
-"New-Item -ItemType Directory -Force -Path 'C:\\ProgramData\\SteamArchiver' | Out-Null"  
-"Copy-Item .\\steam-screenshot-watcher.py -Destination '.\\steam-screenshot-watcher.pyw'" 
-"Write-Host 'Setup complete! Configure Task Scheduler for auto-start.' -ForegroundColor Green"  
-"` ``` ` '" 
-""  
-"**Notes**:"  
-"- Steam must be **running** for screenshots to be detected" 
-"- **Task Scheduler**: Set 'Run only when user is logged on' or use trigger at Windows startup"  
-"- Ensure Python path in Task Scheduler matches your installation" 
-"- **Admin rights** may be needed (especially for Task Scheduler)"  
-""  
-"---" 
-"**Comparison of Startup Methods**:"  
-""  
-"| Method | Console Window | Reliability | Setup Difficulty |" 
-"| **Task Scheduler** (Recommended) | ? No | ? High (with admin rights) | ? Easy |"  
-"| `.pyw` file + shortcut | ? No | ?? Medium | ?? Simple |" 
-"| **Startup folder** shortcut | ?? Yes (unless .pyw) | ? Low | ?? Simplest |"  
-"" 
-"**Recommendation**: Use **Task Scheduler** for most reliable auto-start behavior."  
-""  
-"---" 
-"**Enjoy automatic screenshot archiving!**"  
+
+A Python-based toolset for automatically backing up and organizing Steam game screenshots from your Steam library to a centralized backup location.
+
+## Features
+
+- **Real-time Monitoring**: Watchdog-based real-time monitoring that copies new screenshots as soon as they are created in Steam
+- **Backlog Migration**: One-time script to migrate existing screenshots from your Steam remote folder to organized backups
+- **Automatic Game Title Detection**: Fetches game titles from the Steam API and organizes screenshots by game name
+- **Duplicate Prevention**: Automatically skips already backed-up screenshots
+- **API Rate Limiting**: Built-in caching and delays to avoid spamming the Steam API
+
+## Project Structure
+
+steam-screenshot-archiver/
+|   |--- steam-screenshot-watcher.py    # Real-time screenshot monitor (run this for ongoing backup)
+|   |--- steam-backup-existing-screenshot.py  # One-time migration script for existing screenshots
+|   |--- requirements.txt               # Python dependencies
+|   |--- README.md                      # This file
+
+## Installation
+
+1. Clone or download the repository to your desired location
+2. Install dependencies:
+   pip install -r requirements.txt
+
+## Configuration
+
+Both scripts use configuration variables at the top of each file. Edit these paths before running:
+
+### Required Settings
+
+- STEAM_SCREENSHOT_DIR: Path to your Steam remote screenshot folder  
+  Example: C:\Steam\userdata\123456789\760\remote
+  
+- BACKUP_DIR: Your desired backup location for organized screenshots  
+  Example: D:\Media\Screenshots
+
+### How to Find Your Steam Screenshot Directory
+
+1. Open Steam -> Settings -> Downloads -> Download Folders
+2. Navigate to your Steam installation folder
+3. Go to userdata/<USER_ID>/760/remote/
+4. Your screenshots are in folders like: <AppID>/screenshots/
+
+## Usage
+
+### Option 1: Real-time Backup (Recommended)
+
+Run the watcher script continuously for automatic backup of new screenshots:
+
+python steam-screenshot-watcher.py
+
+This will:
+- Monitor your Steam screenshot directory recursively
+- Copy new .jpg files as soon as they are created
+- Organize them by game title in BACKUP_DIR/
+- Skip duplicates automatically
+
+### Option 2: One-time Migration
+
+Run the migration script to back up all existing screenshots at once:
+
+python steam-backup-existing-screenshot.py
+
+This will:
+- Walk through your entire Steam screenshot directory
+- Copy all .jpg files (excluding thumbnails)
+- Organize by game title
+- Skip already backed-up duplicates
+- Report total copied and skipped counts
+
+## Output Structure
+
+After running, your backup folder will be organized like this:
+
+D:\Media\Screenshots/
+|   |--- Half-Life 2/
+|       |--- screenshot_001.jpg
+|       |--- screenshot_002.jpg
+|   |--- Portal 2/
+|       |--- screenshot_003.jpg
+|       |--- screenshot_004.jpg
+|   |--- Counter-Strike 2/
+|       |--- screenshot_005.jpg
+
+## Dependencies
+
+- requests (>=2.28.0): For Steam API calls to fetch game titles
+- watchdog (>=3.0.0): For real-time file system monitoring
+
+## Troubleshooting
+
+### "Steam directory not found" error
+Make sure STEAM_SCREENSHOT_DIR points to the correct path. The folder should contain subdirectories like <AppID>/screenshots/.
+
+### Slow API responses
+The scripts cache game titles and include small delays between new game lookups to be polite to the Steam API.
+
+### Thumbnails being copied
+The scripts automatically skip any files in folders containing "thumbnails" - these are low-res previews that do not need backing up.
+
+## License
+
+MIT License - feel free to use, modify, and distribute.
+
+## Notes
+
+- The watcher script runs continuously until interrupted (Ctrl+C)
+- Both scripts maintain an in-memory cache of game titles for efficiency
+- File permissions and ownership are preserved during copy operations (shutil.copy2)
+
