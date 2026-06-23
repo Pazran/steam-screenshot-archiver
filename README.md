@@ -12,11 +12,13 @@ A Python-based toolset for automatically backing up and organizing Steam game sc
 
 ## Project Structure
 
+```text
 steam-screenshot-archiver/
 |   |--- steam-screenshot-watcher.py    # Real-time screenshot monitor (run this for ongoing backup)
 |   |--- steam-backup-existing-screenshot.py  # One-time migration script for existing screenshots
 |   |--- requirements.txt               # Python dependencies
 |   |--- README.md                      # This file
+```
 
 ## Installation
 
@@ -74,6 +76,7 @@ This will:
 
 After running, your backup folder will be organized like this:
 
+```text
 D:\Media\Screenshots/
 |   |--- Half-Life 2/
 |       |--- screenshot_001.jpg
@@ -83,6 +86,7 @@ D:\Media\Screenshots/
 |       |--- screenshot_004.jpg
 |   |--- Counter-Strike 2/
 |       |--- screenshot_005.jpg
+```
 
 ## Dependencies
 
